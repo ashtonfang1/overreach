@@ -2,7 +2,7 @@
 
 **See when your sentence outruns your source.**
 
-[Live app](https://overreach-ga2xbp.freebuff.site) · [Demo video](https://youtu.be/t7Mkm5gZVF4) · [Method](https://overreach-ga2xbp.freebuff.site/#/method) · [Evidence](https://overreach-ga2xbp.freebuff.site/#/evidence) · [MIT License](LICENSE)
+[Live app](https://overreach-ga2xbp.freebuff.site) · [Demo video](https://youtu.be/NG1zq04zZK0) · [Method](https://overreach-ga2xbp.freebuff.site/#/method) · [Evidence](https://overreach-ga2xbp.freebuff.site/#/evidence) · [MIT License](LICENSE)
 
 ![Overreach calibration result for a causal claim against a cross-sectional survey](https://overreach-ga2xbp.freebuff.site/screenshots/calibrate-result.jpg)
 
@@ -10,7 +10,7 @@ Overreach is a local-first claim calibrator for students, student researchers, a
 
 Built for [Syntax Hacks 2026](https://syntax-hacks-2026.devpost.com), an online student hackathon (December 13, 2026 to January 17, 2027). No backend, no accounts, no API keys. No text leaves the page.
 
-[Watch the 3-minute demo video](https://youtu.be/t7Mkm5gZVF4) on YouTube. It shows three real flows in the live app, then the method and evaluation. Release notes are on [GitHub Releases](https://github.com/ashtonfang1/overreach/releases/tag/v1.0.0).
+[Watch the 2:58 demo video](https://youtu.be/NG1zq04zZK0) on YouTube. It shows live typing, hover, and click footage of the app across all four themes, three complete flows, then the method and evaluation. Release notes are on [GitHub Releases](https://github.com/ashtonfang1/overreach/releases/tag/v1.0.0).
 
 ## The problem
 
@@ -23,16 +23,25 @@ Students are taught to cite sources, but rarely given a fast way to check whethe
 
 ## What it does
 
-The fastest way to try it: open the [live app](https://overreach-ga2xbp.freebuff.site) and click the **Causal leap** practice example. Overreach runs the check and returns **Overreach** with a score of 62, a calmer sentence, and the list of edits.
+The fastest way to try it: open the [live app](https://overreach-ga2xbp.freebuff.site) and click the **Causal leap** cover. Overreach runs the check and returns **Overreach** with a score of 62, a calmer sentence, and the list of edits.
 
-1. **Claim and source workbench.** Two clear inputs, five practice examples, recent checks saved only in this browser, and keyboard support (Ctrl/Cmd + Enter).
-2. **Strength ladder.** Five levels: Mentions, Associates, Predicts, Causes, and Proves. The claim marker (coral) and the passage marker (teal) show the gap at a glance.
-3. **Transparent rule engine.** A deterministic cue matcher reads wording strength, certainty, scope, population, numbers, and quotes. A source profiler reads the study design, sample, species, finding, no-effect language, and stated caveats.
-4. **Verdict and issues.** Seven verdict labels, ordered issues with severity, plain explanations, and the exact phrase in the claim and in the passage that caused each one.
-5. **Calibrated rewrite.** A draft sentence built from the design, sample, and species in the passage, plus an edit list that shows each replaced phrase and the reason. Missing numbers or quotes become visible placeholders. The rewrite never invents a statistic.
-6. **Marked-up text.** Both inputs are highlighted by cue type, with a legend, so a reader can see what the engine noticed.
-7. **Evidence note.** Copy or download a Markdown note with the verdict, ladder levels, issues, edits, and source passage.
-8. **Method and Evidence pages.** The ladder definitions, engine rules, limits, two real citations with DOI links, and the live evaluation table.
+1. **Cover shelf and app shell.** Five illustrated practice covers sit on the home screen. A persistent sidebar holds the three routes, recent checks, and a color theme picker; on phones the routes move to a bottom tab bar. The shell takes familiar patterns from popular apps (a library sidebar and shelf, chunky primary buttons, image-led cards) without copying any brand assets.
+2. **Four color themes.** Cobalt is the default: dark navy ground with a lime accent. Cherry is light pink with deep cherry red, Meadow is mint white with forest green, and Grape is deep violet with sunflower yellow. The theme is saved under `overreach.theme.v2`.
+3. **Claim and source composer.** Two clear inputs, five practice examples, recent checks saved only in this browser, and keyboard support (Ctrl/Cmd + Enter).
+4. **Strength ladder.** Five levels: Mentions, Associates, Predicts, Causes, and Proves. Markers show where the sentence sits and where the passage supports it, so the gap is visible at a glance.
+5. **Transparent rule engine.** A deterministic cue matcher reads wording strength, certainty, scope, population, numbers, and quotes. A source profiler reads the study design, sample, species, finding, no-effect language, and stated caveats.
+6. **Verdict and issues.** Seven verdict labels, ordered issues with severity, plain explanations, and the exact phrase in the claim and in the passage that caused each one.
+7. **Calibrated rewrite.** A draft sentence built from the design, sample, and species in the passage, plus an edit list that shows each replaced phrase and the reason. Missing numbers or quotes become visible placeholders. The rewrite never invents a statistic.
+8. **Marked-up text.** Both inputs are highlighted by cue type, so a reader can see what the engine noticed.
+9. **Evidence note.** Copy or download a Markdown note with the verdict, ladder levels, issues, edits, and source passage.
+10. **Method and Evidence pages.** The ladder definitions, engine rules, limits, two real citations with DOI links, and the live evaluation table.
+
+### Design notes
+
+- The interface is image-led with short labels. Fourteen original vector posters in `src/components/Art.tsx` carry the home hero, the five practice covers, the result stage, and the Method and Evidence heroes. Flat shapes only, no gradients, no text baked into art.
+- Type is set in Bricolage Grotesque for display and Atkinson Hyperlegible Next for body text, bundled through Fontsource. Inter is not used.
+- Spacing uses a single scale of 4, 8, 12, 16, 24, and 32px. Each theme has one accent for primary actions. Contrast was audited across all four themes on all three routes.
+- Empty, loading, error, stale-result, and clean-result states are explicit. The loading panel uses `role="status"`, validation and fatal errors use alerts, and every result can be copied or downloaded.
 
 ### Verdict labels
 
@@ -79,6 +88,7 @@ The five built-in examples are **synthetic passages written for practice**. They
 | Exact verdict match | 29 / 29 (100%) |
 | Average calibration score | 73 / 100 |
 | Unit tests (`npm test`) | 55 / 55 pass |
+| Typecheck and Biome (`npm run typecheck`, `npm run lint`) | Pass |
 | Production build (`npm run build`) | Passes |
 
 **What this is:** a regression check that the rules behave as designed across every verdict label. Every case and label is visible in `eval/cases.json` and in the app.
@@ -91,11 +101,13 @@ Requires Node 22 or newer.
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm test         # 55 engine, rewrite, data, and eval tests (node --test)
-npm run eval     # 29 curated cases; rewrites src/data/eval-results.json
-npm run build    # production build in dist/
-npm run check    # eval, tests, and build in one command
+npm run dev       # http://localhost:3000
+npm test          # 55 engine, rewrite, data, and eval tests (node --test with tsx)
+npm run eval      # 29 curated cases; rewrites src/data/eval-results.json
+npm run typecheck # strict TypeScript check
+npm run lint      # Biome
+npm run build     # production build in dist/
+npm run check     # typecheck, lint, eval, tests, and build in one command
 ```
 
 Routes are hash-based: `#/calibrate`, `#/method`, and `#/evidence`.
@@ -106,31 +118,32 @@ Routes are hash-based: `#/calibrate`, `#/method`, and `#/evidence`.
 claim sentence
    |
    v
-claim.js       strength cues -> level 1 to 5, populations, scope, numbers, quotes
+claim.ts       strength cues -> level 1 to 5, populations, scope, numbers, quotes
    |
    v
-source.js      design, sample, species, finding, no effect, caveats -> support level
+source.ts      design, sample, species, finding, no effect, caveats -> support level
    |
    v
-audit.js       compare with ordered rules -> issues, verdict, gap, score, highlights
+audit.ts       compare with ordered rules -> issues, verdict, gap, score, highlights
    |
-   +--> rewrite.js   cautious wording from the passage's design, sample, and species
+   +--> rewrite.ts   cautious wording from the passage's design, sample, and species
    |
-   +--> note.js      Markdown evidence note
+   +--> note.ts      Markdown evidence note
 ```
 
-- **Engine (`src/engine/`)**: pure ESM with no DOM access, shared by the browser and Node tests.
-  - `lexicon.js`: certainty, causal, association, hedge, scope, population, design, and caveat cue lists.
-  - `text.js`: phrase matching with word boundaries, negation and hedge checks, sample and number extraction, span merging.
-  - `claim.js`: claim analysis and quoted text extraction.
-  - `source.js`: passage profiling and support ceiling.
-  - `quote.js`: exact, paraphrase, and missing quote detection.
-  - `audit.js`: issue rules, verdict, calibration score, and highlight segments.
-  - `rewrite.js`: calibrated rewrite templates and explained edits.
-  - `note.js`: evidence note builder.
-- **Data (`src/data/`)**: synthetic practice examples, real citations, and generated evaluation results.
-- **UI (`src/`)**: React 19 with Vite, hand-written CSS, bundled Fontsource fonts (Space Grotesk, Source Serif 4, IBM Plex Mono), and an error boundary.
-- **State**: recent checks only, in `localStorage` under `overreach.recent.v1`.
+- **Engine (`src/engine/*.ts`)**: pure ESM TypeScript with no DOM access, shared by the browser and Node tests.
+  - `types.ts`: shared strict types for claims, sources, issues, rewrites, and notes.
+  - `lexicon.ts`: certainty, causal, association, hedge, scope, population, design, and caveat cue lists.
+  - `text.ts`: phrase matching with word boundaries, negation and hedge checks, sample and number extraction, span merging.
+  - `claim.ts`: claim analysis and quoted text extraction.
+  - `source.ts`: passage profiling and support ceiling.
+  - `quote.ts`: exact, paraphrase, and missing quote detection.
+  - `audit.ts`: issue rules, verdict, calibration score, and highlight segments.
+  - `rewrite.ts`: calibrated rewrite templates and explained edits.
+  - `note.ts`: evidence note builder.
+- **Data (`src/data/*.ts`)**: synthetic practice examples, real citations, and generated evaluation results.
+- **UI (`src/`)**: React 19 with Vite, strict TypeScript, Biome, one tokenized stylesheet in `src/styles/app.css` (split into `app-base.css`, `app-results.css`, and `app-views.css` via CSS imports), hooks for theme and copy feedback, an error boundary, and authored SVG poster art.
+- **State**: recent checks in `localStorage` under `overreach.recent.v1`, theme under `overreach.theme.v2`.
 
 ### Rules the engine follows
 
@@ -144,16 +157,17 @@ audit.js       compare with ordered rules -> issues, verdict, gap, score, highli
 ### Project layout
 
 ```text
-src/engine/        deterministic analysis, rewrite, and note builders
-src/components/    ladder, marked text, issues, rewrite, profile, note, icons
+src/engine/        deterministic TypeScript analysis, rewrite, and note builders
+src/components/    art, icons, shell pieces, ladder, marked text, issues, rewrite, profile, note
 src/views/         Calibrate, Method, and Evidence views
+src/hooks/         theme and copy feedback hooks
 src/data/          practice examples, citations, eval-results.json
-src/styles/        hand-written CSS
+src/styles/        app.css imports app-base.css, app-results.css, and app-views.css
 eval/cases.json    29 labeled synthetic claim and passage pairs
-scripts/eval.js    evaluation harness
+scripts/eval.ts    TypeScript evaluation harness
 tests/             55 node:test checks
 site/worker.js     two-line static asset Worker for Freebuff Sites
-docs/              evaluation and deployment notes
+docs/              evaluation, deployment, and screenshots
 ```
 
 ## Privacy and limits
@@ -171,12 +185,13 @@ Overreach was built new during the Syntax Hacks 2026 submission window (December
 
 - **React 19** and **React DOM**: UI runtime.
 - **Vite** and **@vitejs/plugin-react**: development server and production build.
-- **Fontsource** packages for Space Grotesk, Source Serif 4, and IBM Plex Mono: bundled open-source fonts.
+- **TypeScript 7**, **tsx**, and **Biome 2.6**: strict types, TypeScript test and eval runner, lint and formatting.
+- **Fontsource** variable packages for Bricolage Grotesque and Atkinson Hyperlegible Next: bundled open-source fonts.
 - **Node.js built-in test runner**: unit and data-integrity tests.
-- **Playwright**, **FFmpeg**, and **edge-tts** (via the Freebuff hackathon toolkit): browser verification, screenshots, demo video capture, encoding, upscaling, loudness normalization, and voiceover. The demo music bed and sound effects were synthesized originally for this project. These tools are not shipped in the app.
-- **AI tools**: built with the Freebuff coding agent (Buffy) for implementation, tests, copy review, and deployment. The app itself is deterministic and calls no AI model or API.
+- **Playwright**, **FFmpeg**, and **edge-tts** (via the Freebuff hackathon toolkit): browser verification, screenshots, demo video capture, motion post-processing, encoding, upscaling, loudness normalization, and voiceover. The demo music bed and sound effects were synthesized originally for this project. These tools are not shipped in the app.
+- **AI tools**: built with the Freebuff coding agent (Buffy) for implementation, tests, copy review, deployment, and demo production. The app itself is deterministic and calls no AI model or API. Raster image generation was unavailable when the redesign was built, so all artwork is original vector SVG authored in `src/components/Art.tsx`. The demo video uses real app footage, authored web motion, and synthesized audio; no external generative video tool was used.
 
-All engine rules, copy, examples, evaluation cases, and UI were written for this project. The two research studies cited below are real and linked by DOI; the practice examples and evaluation cases are synthetic and labeled.
+All engine rules, copy, examples, evaluation cases, artwork, and UI were written for this project. The two research studies cited below are real and linked by DOI; the practice examples and evaluation cases are synthetic and labeled.
 
 ## Built for Syntax Hacks 2026
 
@@ -185,9 +200,9 @@ Syntax Hacks 2026 asks for a real software project shipped before January 17, 20
 | Judging focus | How Overreach addresses it |
 | --- | --- |
 | Real problem | Student writers get a fast, private way to check whether a sentence outruns its source. The problem is backed by two published studies. |
-| The build | Complete end-to-end app: deterministic engine, five-level ladder, marked text, issue explanations, safe rewrites, evidence notes, Method and Evidence pages, tests, evaluation harness, and a live deploy. |
+| The build | Complete end-to-end app: deterministic strict TypeScript engine, five-level ladder, marked text, issue explanations, safe rewrites, evidence notes, Method and Evidence pages, tests, evaluation harness, and a live deploy. |
 | Originality | A focused calibration tool instead of another claim verifier or AI detector. It never shows a truth score and never calls a model. |
-| The demo | A judge can open the app and get a result in one click with no setup, and the 3-minute demo walks through three real flows. |
+| The demo | A judge can open the app and get a result in one click with no setup, and the 2:58 demo walks through live typing and three real flows on the four-theme design. |
 
 ## References
 
