@@ -205,7 +205,7 @@ export default function App() {
       <footer className="footer">
         <div className="footer-inner">
           <span>Overreach. Built for Syntax Hacks 2026.</span>
-          <span>Reads only what you paste. No accounts, no tracking, no network calls.</span>
+          <span>Reads only what you paste. No accounts, no ads, no app-side tracking.</span>
         </div>
       </footer>
     </div>
