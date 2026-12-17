@@ -120,3 +120,12 @@ test('an aligned animal-model claim is Supported with limits', () => {
   assert.equal(audit.verdict, 'Supported with limits');
   assert.equal(audit.issues.length, 0);
 });
+
+test('percentage points are compared with the same unit', () => {
+  const audit = auditClaimAndSource(
+    'The drug improved scores by 5 percentage points.',
+    'In a randomized controlled trial of 200 adults, the drug improved scores by 5 percentage points compared with placebo.'
+  );
+  assert.equal(audit.verdict, 'Supported');
+  assert.ok(!audit.issues.some((i) => i.code === 'NUMBER_NOT_FOUND'));
+});
