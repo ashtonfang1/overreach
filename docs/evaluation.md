@@ -8,7 +8,7 @@ Overreach ships with a small evaluation harness. It is a regression check for th
 npm run eval
 ```
 
-The script reads `eval/cases.json`, runs each pair through `auditClaimAndSource` and `buildRewrite`, compares the verdict with the expected label, and writes `src/data/eval-results.json`. The command exits with status 1 if any verdict misses or any rewrite contains a placeholder defect. The in-app Evidence page renders the generated file.
+The TypeScript script (`scripts/eval.ts`, run through tsx) reads `eval/cases.json`, runs each pair through `auditClaimAndSource` and `buildRewrite`, compares the verdict with the expected label, and writes `src/data/eval-results.json`. The command exits with status 1 if any verdict misses or any rewrite contains a placeholder defect. The in-app Evidence page renders the generated file.
 
 ## Current results
 
@@ -25,7 +25,7 @@ The script reads `eval/cases.json`, runs each pair through `auditClaimAndSource`
 
 Average calibration score across the 29 cases: 73 / 100.
 
-`npm test` runs 53 checks covering claim cues, source profiling, quote matching, verdict rules, rewrites, evidence notes, practice examples, real citations, and data integrity. It also verifies that all 7 verdict labels have at least two cases in the generated results.
+`npm test` runs 55 checks covering claim cues, source profiling, quote matching, verdict rules, rewrites, evidence notes, practice examples, real citations, and data integrity. It also verifies that all 7 verdict labels have at least two cases in the generated results. `npm run check` runs strict type checking, Biome, eval, tests, and the production build in order.
 
 ## How the cases were built
 
@@ -50,8 +50,8 @@ A perfect score on this set means the rules do what the author intended on cases
 ```bash
 npm install
 npm run eval   # regenerate src/data/eval-results.json
-npm test       # 53 checks, including eval-results.json integrity
-npm run build  # production build
+npm test       # 55 checks, including eval-results.json integrity
+npm run check  # typecheck, Biome, eval, tests, and build
 ```
 
 Open the app on `#/evidence` to see the same results table, the two real citations, and the limits list.

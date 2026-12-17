@@ -33,12 +33,13 @@ The deploy manifest points the entrypoint at `site/worker.js`, sets `assetsDirec
 
 ## Verify a deployment
 
-1. Open `https://overreach-ga2xbp.freebuff.site/#/calibrate` and confirm the hero and five practice example chips render.
-2. Click **Causal leap**. The verdict should be **Overreach**, gap 2 levels, score 62, with "Causal wording outruns the design" and the rewrite starting "In a cross-sectional survey of 2,140 high school students, energy drinks were associated with anxiety in teenagers."
-3. Click **Quote check**. The verdict should be **Supported**, score 100, with no issues.
-4. Edit the claim text and confirm the "You edited the text after this check" banner appears. Press **Measure again** and confirm it clears.
-5. Reload the page and confirm recent checks come back from browser storage. Click **Clear history** to remove them.
-6. Open Method and Evidence. Confirm 5 ladder levels, 6 rules, 2 citation cards with doi.org links, and evaluation stats 29 / 29 / 100% / 73.
-7. Resize to 390 px wide and confirm no horizontal scroll and the ladder switches to a stacked list.
+1. Open `https://overreach-ga2xbp.freebuff.site/#/calibrate` and confirm the hero, five practice covers, and the Cobalt theme render.
+2. Click the **Causal leap** cover. The verdict should be **Overreach**, gap 2 levels, score 62, with "Causal wording outruns the design" and the rewrite starting "In a cross-sectional survey of 2,140 high school students, energy drinks were associated with anxiety in teenagers."
+3. Click the **Exact quote, strong trial** cover. The verdict should be **Supported**, score 100, with a clean state and no issues.
+4. Edit the claim number from 18% to 25% and run it again. Confirm the verdict changes to **Needs a check** and the draft shows `[number not in passage]`.
+5. Reload the page and confirm recent checks come back from browser storage. Click the trash icon in the Recent shelf to clear them.
+6. Open Method and Evidence. Confirm 5 ladder levels, 6 rule tiles, 2 study tiles with doi.org links, and evaluation stats 29 / 29 / 100% / 73.
+7. Switch between Cobalt, Cherry, Meadow, and Grape in the sidebar, reload, and confirm the theme persists.
+8. Resize to 375px wide and confirm no horizontal scroll, the sidebar is replaced by the top bar and bottom tabs, and the ladder switches to a stacked list.
 
 There is no data migration between hosts. Recent checks live only in each browser's `localStorage` under `overreach.recent.v1`.
