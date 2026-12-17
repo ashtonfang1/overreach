@@ -73,8 +73,8 @@ export default function MethodView() {
         <p className="eyebrow">Method</p>
         <h1>How Overreach reads a sentence.</h1>
         <p>
-          No model, no guessing, no network calls. A small set of transparent rules compares the strength of your wording
-          with what the study design in the passage can carry.
+          No model, no guessing, no app-side network calls. A small set of transparent rules compares the strength of your
+          wording with what the study design in the passage can carry.
         </p>
       </section>
 
