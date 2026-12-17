@@ -260,6 +260,9 @@ export default function CalibrateView({
               </button>
             </div>
           )}
+          <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+            {`${result.audit.verdict}. Score ${result.audit.score} out of 100.`}
+          </div>
           <ResultHeader audit={result.audit} />
           <CalibrationLadder audit={result.audit} />
           <div className="result-grid">

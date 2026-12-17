@@ -17,7 +17,7 @@ The app runs on any static host. The public demo is hosted on Freebuff Sites:
 
 - Live URL: https://overreach-ga2xbp.freebuff.site
 - Preview URL: https://overreach-ga2xbp-preview.freebuff.site
-- Site ID: `8a9bf761-4ed5-4e6f-b070-2c436af31cda` (saved in `../workspace/site/urls.json`)
+- Site ID: `8a9bf761-4ed5-4e6f-b070-2c436af31cda` (saved in the chat workspace at `workspace/site/urls.json`)
 
 Freebuff Sites serves prebuilt Worker fetch handlers plus static assets. `site/worker.js` only forwards each request to the asset binding:
 
