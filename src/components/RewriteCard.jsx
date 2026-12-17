@@ -10,6 +10,8 @@ export default function RewriteCard({ rewrite }) {
     if (ok) flash();
   };
 
+  const showCaveat = !rewrite.sentence.toLowerCase().includes(rewrite.caveat.toLowerCase());
+
   return (
     <section className="card rewrite-card" aria-labelledby="rewrite-title">
       <div className="section-head">
@@ -34,10 +36,12 @@ export default function RewriteCard({ rewrite }) {
         <p>{rewrite.sentence}</p>
       </blockquote>
 
-      <p className="rewrite-caveat">
-        <Info size={15} />
-        <span>{rewrite.caveat}</span>
-      </p>
+      {showCaveat && (
+        <p className="rewrite-caveat">
+          <Info size={15} />
+          <span>{rewrite.caveat}</span>
+        </p>
+      )}
 
       {rewrite.edits.length > 0 && (
         <div className="edits">

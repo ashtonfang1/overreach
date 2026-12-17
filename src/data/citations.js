@@ -38,5 +38,6 @@ export const EVIDENCE_LIMITS = [
   'Overreach reads only the passage you paste. It cannot check the full paper, the statistics behind it, or whether the study is any good.',
   'The engine matches wording cues. Sarcasm, unusual phrasing, and fields with special conventions can confuse it.',
   'A low score means the sentence outruns the passage. It does not mean the sentence is false or that the study is wrong.',
-  'The verdict labels describe calibration between one sentence and one passage. They are not a truth score.'
+  'The verdict labels describe calibration between one sentence and one passage. They are not a truth score.',
+  'The app has no backend and sends no claim text. The hosting provider (Freebuff Sites, behind Cloudflare) may log page views through its own analytics beacon.'
 ];
