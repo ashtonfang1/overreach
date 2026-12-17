@@ -1,0 +1,496 @@
+{
+  "suite": "Curated synthetic regression set",
+  "note": "Hand-labeled claim and source pairs written to test the rule engine. These numbers show rule coverage on this set, not accuracy on arbitrary text.",
+  "total": 29,
+  "correct": 29,
+  "accuracy": 1,
+  "averageScore": 73,
+  "byVerdict": {
+    "Supported": {
+      "total": 3,
+      "correct": 3
+    },
+    "Supported with limits": {
+      "total": 6,
+      "correct": 6
+    },
+    "Needs hedging": {
+      "total": 5,
+      "correct": 5
+    },
+    "Needs a check": {
+      "total": 2,
+      "correct": 2
+    },
+    "Overreach": {
+      "total": 9,
+      "correct": 9
+    },
+    "Contradicts source": {
+      "total": 2,
+      "correct": 2
+    },
+    "Not enough evidence to tell": {
+      "total": 2,
+      "correct": 2
+    }
+  },
+  "confusion": {
+    "Supported": {
+      "Supported": 3,
+      "Supported with limits": 0,
+      "Needs hedging": 0,
+      "Needs a check": 0,
+      "Overreach": 0,
+      "Contradicts source": 0,
+      "Not enough evidence to tell": 0
+    },
+    "Supported with limits": {
+      "Supported": 0,
+      "Supported with limits": 6,
+      "Needs hedging": 0,
+      "Needs a check": 0,
+      "Overreach": 0,
+      "Contradicts source": 0,
+      "Not enough evidence to tell": 0
+    },
+    "Needs hedging": {
+      "Supported": 0,
+      "Supported with limits": 0,
+      "Needs hedging": 5,
+      "Needs a check": 0,
+      "Overreach": 0,
+      "Contradicts source": 0,
+      "Not enough evidence to tell": 0
+    },
+    "Needs a check": {
+      "Supported": 0,
+      "Supported with limits": 0,
+      "Needs hedging": 0,
+      "Needs a check": 2,
+      "Overreach": 0,
+      "Contradicts source": 0,
+      "Not enough evidence to tell": 0
+    },
+    "Overreach": {
+      "Supported": 0,
+      "Supported with limits": 0,
+      "Needs hedging": 0,
+      "Needs a check": 0,
+      "Overreach": 9,
+      "Contradicts source": 0,
+      "Not enough evidence to tell": 0
+    },
+    "Contradicts source": {
+      "Supported": 0,
+      "Supported with limits": 0,
+      "Needs hedging": 0,
+      "Needs a check": 0,
+      "Overreach": 0,
+      "Contradicts source": 2,
+      "Not enough evidence to tell": 0
+    },
+    "Not enough evidence to tell": {
+      "Supported": 0,
+      "Supported with limits": 0,
+      "Needs hedging": 0,
+      "Needs a check": 0,
+      "Overreach": 0,
+      "Contradicts source": 0,
+      "Not enough evidence to tell": 2
+    }
+  },
+  "results": [
+    {
+      "id": "supported-rct-causal",
+      "category": "supported",
+      "expected": "Supported",
+      "predicted": "Supported",
+      "pass": true,
+      "question": "The reminder program reduced missed appointments by 18%.",
+      "issueCodes": [],
+      "score": 100,
+      "gap": 0,
+      "rewriteClean": true
+    },
+    {
+      "id": "supported-synthesis-association",
+      "category": "supported",
+      "expected": "Supported",
+      "predicted": "Supported",
+      "pass": true,
+      "question": "The drug was associated with a lower risk of stroke.",
+      "issueCodes": [],
+      "score": 100,
+      "gap": 0,
+      "rewriteClean": true
+    },
+    {
+      "id": "supported-rct-exact-quote",
+      "category": "supported",
+      "expected": "Supported",
+      "predicted": "Supported",
+      "pass": true,
+      "question": "The trial reported that the program \"reduced missed appointments by 18%.\"",
+      "issueCodes": [],
+      "score": 100,
+      "gap": 0,
+      "rewriteClean": true
+    },
+    {
+      "id": "limits-cross-sectional-association",
+      "category": "limits",
+      "expected": "Supported with limits",
+      "predicted": "Supported with limits",
+      "pass": true,
+      "question": "Heavy social media use was associated with shorter sleep among 1,200 college students.",
+      "issueCodes": [],
+      "score": 100,
+      "gap": 0,
+      "rewriteClean": true
+    },
+    {
+      "id": "limits-rct-generalizability",
+      "category": "limits",
+      "expected": "Supported with limits",
+      "predicted": "Supported with limits",
+      "pass": true,
+      "question": "The reminder program reduced missed appointments by 18%.",
+      "issueCodes": [],
+      "score": 100,
+      "gap": 0,
+      "rewriteClean": true
+    },
+    {
+      "id": "limits-animal-model-aligned",
+      "category": "limits",
+      "expected": "Supported with limits",
+      "predicted": "Supported with limits",
+      "pass": true,
+      "question": "In a study of 24 mice, the drug reversed memory loss in mice with brain plaques.",
+      "issueCodes": [],
+      "score": 100,
+      "gap": 1,
+      "rewriteClean": true
+    },
+    {
+      "id": "limits-qualitative-description",
+      "category": "limits",
+      "expected": "Supported with limits",
+      "predicted": "Supported with limits",
+      "pass": true,
+      "question": "Some students described feeling overwhelmed by deadlines.",
+      "issueCodes": [],
+      "score": 100,
+      "gap": 0,
+      "rewriteClean": true
+    },
+    {
+      "id": "limits-unnamed-design",
+      "category": "limits",
+      "expected": "Supported with limits",
+      "predicted": "Supported with limits",
+      "pass": true,
+      "question": "The program was associated with better attendance.",
+      "issueCodes": [
+        "DESIGN_UNCLEAR"
+      ],
+      "score": 95,
+      "gap": 0,
+      "rewriteClean": true
+    },
+    {
+      "id": "limits-rct-self-report",
+      "category": "limits",
+      "expected": "Supported with limits",
+      "predicted": "Supported with limits",
+      "pass": true,
+      "question": "The app reduced self-reported anxiety scores.",
+      "issueCodes": [],
+      "score": 100,
+      "gap": 0,
+      "rewriteClean": true
+    },
+    {
+      "id": "hedging-hedged-causal-cross-sectional",
+      "category": "hedging",
+      "expected": "Needs hedging",
+      "predicted": "Needs hedging",
+      "pass": true,
+      "question": "Coffee may cause headaches in adults.",
+      "issueCodes": [
+        "CAUSAL_OVERREACH"
+      ],
+      "score": 80,
+      "gap": 1,
+      "rewriteClean": true
+    },
+    {
+      "id": "hedging-predictive-verb-cross-sectional",
+      "category": "hedging",
+      "expected": "Needs hedging",
+      "predicted": "Needs hedging",
+      "pass": true,
+      "question": "The program may improve attendance.",
+      "issueCodes": [
+        "CAUSAL_OVERREACH"
+      ],
+      "score": 80,
+      "gap": 1,
+      "rewriteClean": true
+    },
+    {
+      "id": "hedging-absolute-scope",
+      "category": "hedging",
+      "expected": "Needs hedging",
+      "predicted": "Needs hedging",
+      "pass": true,
+      "question": "The tutoring program improves grades for all students.",
+      "issueCodes": [
+        "SCOPE_OVERREACH"
+      ],
+      "score": 88,
+      "gap": 0,
+      "rewriteClean": true
+    },
+    {
+      "id": "hedging-predictive-cohort",
+      "category": "hedging",
+      "expected": "Needs hedging",
+      "predicted": "Needs hedging",
+      "pass": true,
+      "question": "The new schedule may reduce tardiness in teenagers.",
+      "issueCodes": [
+        "CAUSAL_OVERREACH"
+      ],
+      "score": 80,
+      "gap": 1,
+      "rewriteClean": true
+    },
+    {
+      "id": "hedging-small-preliminary-trial",
+      "category": "hedging",
+      "expected": "Needs hedging",
+      "predicted": "Needs hedging",
+      "pass": true,
+      "question": "The drug improves memory in older adults.",
+      "issueCodes": [],
+      "score": 92,
+      "gap": 1,
+      "rewriteClean": true
+    },
+    {
+      "id": "check-number-missing",
+      "category": "check",
+      "expected": "Needs a check",
+      "predicted": "Needs a check",
+      "pass": true,
+      "question": "The reminder program reduced missed appointments by 25%.",
+      "issueCodes": [
+        "NUMBER_NOT_FOUND"
+      ],
+      "score": 88,
+      "gap": 0,
+      "rewriteClean": true
+    },
+    {
+      "id": "check-quote-paraphrase",
+      "category": "check",
+      "expected": "Needs a check",
+      "predicted": "Needs a check",
+      "pass": true,
+      "question": "The trial found that the program \"reduced missed appointments by about 18 percent.\"",
+      "issueCodes": [
+        "QUOTE_PARAPHRASE"
+      ],
+      "score": 88,
+      "gap": 0,
+      "rewriteClean": true
+    },
+    {
+      "id": "overreach-causal-leap-example",
+      "category": "overreach",
+      "expected": "Overreach",
+      "predicted": "Overreach",
+      "pass": true,
+      "question": "Energy drinks cause anxiety in teenagers.",
+      "issueCodes": [
+        "CAUSAL_OVERREACH"
+      ],
+      "score": 62,
+      "gap": 2,
+      "rewriteClean": true
+    },
+    {
+      "id": "overreach-certainty-rct",
+      "category": "overreach",
+      "expected": "Overreach",
+      "predicted": "Overreach",
+      "pass": true,
+      "question": "This supplement definitely prevents colds in adults.",
+      "issueCodes": [
+        "CERTAINTY_OVERREACH"
+      ],
+      "score": 70,
+      "gap": 1,
+      "rewriteClean": true
+    },
+    {
+      "id": "overreach-proof-and-cause-survey",
+      "category": "overreach",
+      "expected": "Overreach",
+      "predicted": "Overreach",
+      "pass": true,
+      "question": "The survey proves that homework causes stress in teenagers.",
+      "issueCodes": [
+        "CAUSAL_OVERREACH",
+        "CERTAINTY_OVERREACH"
+      ],
+      "score": 32,
+      "gap": 3,
+      "rewriteClean": true
+    },
+    {
+      "id": "overreach-animal-to-humans",
+      "category": "overreach",
+      "expected": "Overreach",
+      "predicted": "Overreach",
+      "pass": true,
+      "question": "A new drug reverses Alzheimer's in humans.",
+      "issueCodes": [
+        "CAUSAL_OVERREACH",
+        "POPULATION_LEAP"
+      ],
+      "score": 48,
+      "gap": 1,
+      "rewriteClean": true
+    },
+    {
+      "id": "overreach-cells-to-patients",
+      "category": "overreach",
+      "expected": "Overreach",
+      "predicted": "Overreach",
+      "pass": true,
+      "question": "The compound kills cancer cells in patients.",
+      "issueCodes": [
+        "CAUSAL_OVERREACH",
+        "POPULATION_LEAP"
+      ],
+      "score": 40,
+      "gap": 2,
+      "rewriteClean": true
+    },
+    {
+      "id": "overreach-qualitative-causal",
+      "category": "overreach",
+      "expected": "Overreach",
+      "predicted": "Overreach",
+      "pass": true,
+      "question": "Remote classes cause poor grades.",
+      "issueCodes": [
+        "CAUSAL_OVERREACH"
+      ],
+      "score": 54,
+      "gap": 3,
+      "rewriteClean": true
+    },
+    {
+      "id": "overreach-quote-not-found",
+      "category": "overreach",
+      "expected": "Overreach",
+      "predicted": "Overreach",
+      "pass": true,
+      "question": "Researchers wrote that \"participants cancelled at least one visit because of the reminders.\"",
+      "issueCodes": [
+        "QUOTE_NOT_FOUND"
+      ],
+      "score": 78,
+      "gap": 0,
+      "rewriteClean": true
+    },
+    {
+      "id": "overreach-case-report-cure",
+      "category": "overreach",
+      "expected": "Overreach",
+      "predicted": "Overreach",
+      "pass": true,
+      "question": "A new surgery cures chronic back pain.",
+      "issueCodes": [
+        "CERTAINTY_OVERREACH"
+      ],
+      "score": 46,
+      "gap": 4,
+      "rewriteClean": true
+    },
+    {
+      "id": "overreach-proof-rct",
+      "category": "overreach",
+      "expected": "Overreach",
+      "predicted": "Overreach",
+      "pass": true,
+      "question": "This trial proves that the drug prevents strokes in adults.",
+      "issueCodes": [
+        "CERTAINTY_OVERREACH"
+      ],
+      "score": 70,
+      "gap": 1,
+      "rewriteClean": true
+    },
+    {
+      "id": "contradicts-causal",
+      "category": "contradicts",
+      "expected": "Contradicts source",
+      "predicted": "Contradicts source",
+      "pass": true,
+      "question": "The new policy reduced dropout rates.",
+      "issueCodes": [
+        "CONTRADICTS_SOURCE"
+      ],
+      "score": 25,
+      "gap": 3,
+      "rewriteClean": true
+    },
+    {
+      "id": "contradicts-hedged",
+      "category": "contradicts",
+      "expected": "Contradicts source",
+      "predicted": "Contradicts source",
+      "pass": true,
+      "question": "The new policy may reduce dropout rates.",
+      "issueCodes": [
+        "CONTRADICTS_SOURCE"
+      ],
+      "score": 25,
+      "gap": 2,
+      "rewriteClean": true
+    },
+    {
+      "id": "unclear-no-finding",
+      "category": "unclear",
+      "expected": "Not enough evidence to tell",
+      "predicted": "Not enough evidence to tell",
+      "pass": true,
+      "question": "The program reduces dropout rates.",
+      "issueCodes": [
+        "SOURCE_UNCLEAR"
+      ],
+      "score": 45,
+      "gap": 3,
+      "rewriteClean": true
+    },
+    {
+      "id": "unclear-topic-only",
+      "category": "unclear",
+      "expected": "Not enough evidence to tell",
+      "predicted": "Not enough evidence to tell",
+      "pass": true,
+      "question": "Bilingual classes improve reading scores.",
+      "issueCodes": [
+        "SOURCE_UNCLEAR"
+      ],
+      "score": 45,
+      "gap": 3,
+      "rewriteClean": true
+    }
+  ]
+}
