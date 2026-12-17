@@ -10,7 +10,7 @@ Overreach is a local-first claim calibrator for students, student researchers, a
 
 Built for [Syntax Hacks 2026](https://syntax-hacks-2026.devpost.com), an online student hackathon (December 13, 2026 to January 17, 2027). No backend, no accounts, no API keys. No text leaves the page.
 
-[Watch the 3-minute demo video](https://youtu.be/64W01b5sHFA) on YouTube. It shows three real flows in the live app, then the method and evaluation.
+[Watch the 3-minute demo video](https://youtu.be/64W01b5sHFA) on YouTube. It shows three real flows in the live app, then the method and evaluation. Release notes are on [GitHub Releases](https://github.com/ashtonfang1/overreach/releases/tag/v1.0.0).
 
 ## The problem
 
@@ -173,7 +173,7 @@ Overreach was built new during the Syntax Hacks 2026 submission window (December
 - **Vite** and **@vitejs/plugin-react**: development server and production build.
 - **Fontsource** packages for Space Grotesk, Source Serif 4, and IBM Plex Mono: bundled open-source fonts.
 - **Node.js built-in test runner**: unit and data-integrity tests.
-- **Playwright** and **FFmpeg** (via the Freebuff hackathon toolkit): browser verification, screenshots, and demo video production. They are not shipped in the app.
+- **Playwright**, **FFmpeg**, and **edge-tts** (via the Freebuff hackathon toolkit): browser verification, screenshots, demo video capture, encoding, upscaling, loudness normalization, and voiceover. The demo music bed and sound effects were synthesized originally for this project. These tools are not shipped in the app.
 - **AI tools**: built with the Freebuff coding agent (Buffy) for implementation, tests, copy review, and deployment. The app itself is deterministic and calls no AI model or API.
 
 All engine rules, copy, examples, evaluation cases, and UI were written for this project. The two research studies cited below are real and linked by DOI; the practice examples and evaluation cases are synthetic and labeled.
