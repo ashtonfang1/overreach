@@ -2,7 +2,7 @@
 
 **See when your sentence outruns your source.**
 
-[Live app](https://overreach-ga2xbp.freebuff.site) · [Demo video](https://youtu.be/NG1zq04zZK0) · [Method](https://overreach-ga2xbp.freebuff.site/#/method) · [Evidence](https://overreach-ga2xbp.freebuff.site/#/evidence) · [MIT License](LICENSE)
+[Live app](https://overreach-ga2xbp.freebuff.site) · [Demo video](https://youtu.be/Ea1IEHDYjbg) · [Method](https://overreach-ga2xbp.freebuff.site/#/method) · [Evidence](https://overreach-ga2xbp.freebuff.site/#/evidence) · [MIT License](LICENSE)
 
 ![Overreach calibration result for a causal claim against a cross-sectional survey](https://overreach-ga2xbp.freebuff.site/screenshots/calibrate-result.jpg)
 
@@ -10,7 +10,7 @@ Overreach is a local-first claim calibrator for students, student researchers, a
 
 Built for [Syntax Hacks 2026](https://syntax-hacks-2026.devpost.com), an online student hackathon (December 13, 2026 to January 17, 2027). No backend, no accounts, no API keys. No text leaves the page.
 
-[Watch the 2:58 demo video](https://youtu.be/NG1zq04zZK0) on YouTube. It shows live typing, hover, and click footage of the app across all four themes, three complete flows, then the method and evaluation. Release notes are on [GitHub Releases](https://github.com/ashtonfang1/overreach/releases/tag/v1.0.0).
+[Watch the 2:17 demo video](https://youtu.be/Ea1IEHDYjbg) on YouTube. It shows live typing, hover, and click footage of the app across all four themes, three complete flows, then the method and evaluation, cut into 33 short narration beats with visuals triggered on the spoken word. Release notes are on [GitHub Releases](https://github.com/ashtonfang1/overreach/releases/tag/v1.0.0).
 
 ## The problem
 
@@ -202,7 +202,7 @@ Syntax Hacks 2026 asks for a real software project shipped before January 17, 20
 | Real problem | Student writers get a fast, private way to check whether a sentence outruns its source. The problem is backed by two published studies. |
 | The build | Complete end-to-end app: deterministic strict TypeScript engine, five-level ladder, marked text, issue explanations, safe rewrites, evidence notes, Method and Evidence pages, tests, evaluation harness, and a live deploy. |
 | Originality | A focused calibration tool instead of another claim verifier or AI detector. It never shows a truth score and never calls a model. |
-| The demo | A judge can open the app and get a result in one click with no setup, and the 2:58 demo walks through live typing and three real flows on the four-theme design. |
+| The demo | A judge can open the app and get a result in one click with no setup, and the 2:17 demo walks through live typing and three real flows on the four-theme design. |
 
 ## References
 
