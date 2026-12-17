@@ -23,7 +23,7 @@ Students are taught to cite sources, but rarely given a fast way to check whethe
 
 ## What it does
 
-The fastest way to try it: open the [live app](https://overreach-ga2xbp.freebuff.site), click the **Causal leap** practice example, and press **Measure the gap**.
+The fastest way to try it: open the [live app](https://overreach-ga2xbp.freebuff.site) and click the **Causal leap** practice example. Overreach runs the check and returns **Overreach** with a score of 62, a calmer sentence, and the list of edits.
 
 1. **Claim and source workbench.** Two clear inputs, five practice examples, recent checks saved only in this browser, and keyboard support (Ctrl/Cmd + Enter).
 2. **Strength ladder.** Five levels: Mentions, Associates, Predicts, Causes, and Proves. The claim marker (coral) and the passage marker (teal) show the gap at a glance.
@@ -78,7 +78,7 @@ The five built-in examples are **synthetic passages written for practice**. They
 | Verdict labels covered | 7 of 7 |
 | Exact verdict match | 29 / 29 (100%) |
 | Average calibration score | 73 / 100 |
-| Unit tests (`npm test`) | 53 / 53 pass |
+| Unit tests (`npm test`) | 55 / 55 pass |
 | Production build (`npm run build`) | Passes |
 
 **What this is:** a regression check that the rules behave as designed across every verdict label. Every case and label is visible in `eval/cases.json` and in the app.
@@ -92,7 +92,7 @@ Requires Node 22 or newer.
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm test         # 53 engine, rewrite, data, and eval tests (node --test)
+npm test         # 55 engine, rewrite, data, and eval tests (node --test)
 npm run eval     # 29 curated cases; rewrites src/data/eval-results.json
 npm run build    # production build in dist/
 npm run check    # eval, tests, and build in one command
@@ -151,14 +151,14 @@ src/data/          practice examples, citations, eval-results.json
 src/styles/        hand-written CSS
 eval/cases.json    29 labeled synthetic claim and passage pairs
 scripts/eval.js    evaluation harness
-tests/             53 node:test checks
+tests/             55 node:test checks
 site/worker.js     two-line static asset Worker for Freebuff Sites
-docs/              evaluation, deployment, and README screenshots
+docs/              evaluation and deployment notes
 ```
 
 ## Privacy and limits
 
-- The app sends no claim text, cookies, or telemetry of its own and makes no network requests at runtime. Fonts and assets are bundled. Recent checks stay in browser storage. The hosting provider may log page views, as most hosts do.
+- The app sends no claim text, cookies, or telemetry of its own, and the app code makes no network requests. Fonts and assets are bundled. Recent checks stay in browser storage. The hosting provider (Freebuff Sites, behind Cloudflare) adds its own analytics beacon, which may log page views.
 - Overreach reads only the passage you paste. It cannot check the full paper, the statistics behind it, or whether the study is any good.
 - Cue matching can be confused by sarcasm, unusual phrasing, and field-specific conventions. Rewrites are drafts, not verdicts on truth.
 - The tool is English-only today and covers common quantitative and science-writing cues.
@@ -193,7 +193,7 @@ Syntax Hacks 2026 asks for a real software project shipped before January 17, 20
 
 [^sumner]: Sumner P, Vivian-Griffiths S, Boivin J, et al. The association between exaggeration in health related science news and academic press releases: retrospective observational study. *BMJ*. 2014;349:g7015. https://doi.org/10.1136/bmj.g7015
 
-[^haber]: Haber N, Smith ER, Moscoe E, et al. Causal language and strength of inference in academic and media articles shared in social media (CLAIMS): A systematic review. *PLOS ONE*. 2018;13(5):e0196346. https://doi.org/10.1371/journal.pone.0196346
+[^haber]: Haber N, Smith ER, Moscoe E, Andrews K, Audy R, Bell W, Brennan AT, Breskin A, Kane J, Karim ME, Kwan S, Shochet T, Windle A, Yamey G, Karnofsky B, Bärnighausen T. Causal language and strength of inference in academic and media articles shared in social media (CLAIMS): A systematic review. *PLOS ONE*. 2018;13(5):e0196346. https://doi.org/10.1371/journal.pone.0196346
 
 ## License
 
