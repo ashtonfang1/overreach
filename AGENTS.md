@@ -28,7 +28,7 @@ Built for **Syntax Hacks 2026**, an online student hackathon (December 13, 2026 
 - `src/views/` - `CalibrateView.tsx`, `MethodView.tsx`, `EvidenceView.tsx`.
 - `src/components/` - `Art.tsx` (authored vector poster art), `Logo.tsx`, `Icons.tsx`, `Composer.tsx`, `PracticeShelf.tsx`, `ScanPanel.tsx`, `ResultHero.tsx`, `CalibrationLadder.tsx`, `IssuesPanel.tsx`, `RewritePanel.tsx`, `EvidenceProfile.tsx`, `MarkedText.tsx`, `HighlightedText.tsx`, `NotePanel.tsx`, `ErrorBoundary.tsx`.
 - `src/hooks/` - `useTheme.ts` (four themes), `useCopyFeedback.ts`.
-- `src/styles/app.css` - one tokenized stylesheet. Themes: Cobalt (default, dark navy and lime), Cherry (light pink and deep cherry), Meadow (light mint and forest green), Grape (dark violet and sunflower).
+- `src/styles/app.css` - imports three tokenized stylesheets: `app-base.css` (tokens, themes, shell, composer, shelf), `app-results.css` (results, ladder, evidence profile, marked text, note, static views), and `app-views.css` (Method, Evidence, responsive, reduced motion). Themes: Cobalt (default, dark navy and lime), Cherry (light pink and deep cherry), Meadow (light mint and forest green), Grape (dark violet and sunflower).
 - `src/App.tsx` - shell, hash routes (`#/calibrate`, `#/evidence`, `#/method`), sidebar on desktop, top bar and bottom tabs on mobile, recent shelf, busy state, theme switcher.
 - `tests/*.test.ts` - Node test runner tests for the engine, examples, and eval data.
 - `scripts/eval.ts` - runs `eval/cases.json` and writes `src/data/eval-results.json`.
