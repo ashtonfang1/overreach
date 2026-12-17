@@ -2,13 +2,15 @@
 
 **See when your sentence outruns your source.**
 
-[Live app](https://overreach-ga2xbp.freebuff.site) · [Method](https://overreach-ga2xbp.freebuff.site/#/method) · [Evidence](https://overreach-ga2xbp.freebuff.site/#/evidence) · [MIT License](LICENSE)
+[Live app](https://overreach-ga2xbp.freebuff.site) · [Demo video](https://youtu.be/64W01b5sHFA) · [Method](https://overreach-ga2xbp.freebuff.site/#/method) · [Evidence](https://overreach-ga2xbp.freebuff.site/#/evidence) · [MIT License](LICENSE)
 
 ![Overreach calibration result for a causal claim against a cross-sectional survey](https://overreach-ga2xbp.freebuff.site/screenshots/calibrate-result.jpg)
 
 Overreach is a local-first claim calibrator for students, student researchers, and science writers. Paste one sentence you want to say and the passage you want to cite. Overreach shows whether the wording is stronger than the passage can support, highlights the exact cues, explains each mismatch in plain words, and drafts a calibrated version that keeps the point without overstating it.
 
 Built for [Syntax Hacks 2026](https://syntax-hacks-2026.devpost.com), an online student hackathon (December 13, 2026 to January 17, 2027). No backend, no accounts, no API keys. No text leaves the page.
+
+[Watch the 3-minute demo video](https://youtu.be/64W01b5sHFA) on YouTube. It shows three real flows in the live app, then the method and evaluation.
 
 ## The problem
 
