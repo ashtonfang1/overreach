@@ -1,0 +1,205 @@
+[
+  {
+    "id": "supported-rct-causal",
+    "category": "supported",
+    "expected": "Supported",
+    "claim": "The reminder program reduced missed appointments by 18%.",
+    "source": "In a randomized controlled trial of 480 adults, a text-message reminder program reduced missed appointments by 18% compared with usual care."
+  },
+  {
+    "id": "supported-synthesis-association",
+    "category": "supported",
+    "expected": "Supported",
+    "claim": "The drug was associated with a lower risk of stroke.",
+    "source": "In a systematic review and meta-analysis of 12 randomized controlled trials, the drug was associated with a lower risk of stroke compared with placebo."
+  },
+  {
+    "id": "supported-rct-exact-quote",
+    "category": "supported",
+    "expected": "Supported",
+    "claim": "The trial reported that the program \"reduced missed appointments by 18%.\"",
+    "source": "In a randomized controlled trial of 480 adults, a text-message reminder program reduced missed appointments by 18% compared with usual care. Researchers randomly assigned participants to the reminder program or to usual care."
+  },
+  {
+    "id": "limits-cross-sectional-association",
+    "category": "limits",
+    "expected": "Supported with limits",
+    "claim": "Heavy social media use was associated with shorter sleep among 1,200 college students.",
+    "source": "In a cross-sectional survey of 1,200 college students, heavy social media use was associated with 35 minutes less sleep per night on average."
+  },
+  {
+    "id": "limits-rct-generalizability",
+    "category": "limits",
+    "expected": "Supported with limits",
+    "claim": "The reminder program reduced missed appointments by 18%.",
+    "source": "In a randomized controlled trial of 480 adults, a text-message reminder program reduced missed appointments by 18% compared with usual care. The trial was single-site, and the authors note that the effect may be smaller in other clinics."
+  },
+  {
+    "id": "limits-animal-model-aligned",
+    "category": "limits",
+    "expected": "Supported with limits",
+    "claim": "In a study of 24 mice, the drug reversed memory loss in mice with brain plaques.",
+    "source": "In a study of 24 mice, a new drug reversed memory loss in mice with brain plaques."
+  },
+  {
+    "id": "limits-qualitative-description",
+    "category": "limits",
+    "expected": "Supported with limits",
+    "claim": "Some students described feeling overwhelmed by deadlines.",
+    "source": "In interviews with 18 college students, participants described feeling overwhelmed by deadlines and said they often skipped meals during exam week."
+  },
+  {
+    "id": "limits-unnamed-design",
+    "category": "limits",
+    "expected": "Supported with limits",
+    "claim": "The program was associated with better attendance.",
+    "source": "The program was associated with better attendance among 300 students."
+  },
+  {
+    "id": "limits-rct-self-report",
+    "category": "limits",
+    "expected": "Supported with limits",
+    "claim": "The app reduced self-reported anxiety scores.",
+    "source": "In a randomized controlled trial of 220 adults, the app reduced self-reported anxiety scores compared with a waitlist."
+  },
+  {
+    "id": "hedging-hedged-causal-cross-sectional",
+    "category": "hedging",
+    "expected": "Needs hedging",
+    "claim": "Coffee may cause headaches in adults.",
+    "source": "In a cross-sectional survey of 900 adults, researchers found that adults who drank three or more cups of coffee a day were more likely to report frequent headaches than those who drank less. The authors note that the survey cannot establish causation."
+  },
+  {
+    "id": "hedging-predictive-verb-cross-sectional",
+    "category": "hedging",
+    "expected": "Needs hedging",
+    "claim": "The program may improve attendance.",
+    "source": "In a cross-sectional survey of 900 students, students in the program had higher attendance than those who did not participate."
+  },
+  {
+    "id": "hedging-absolute-scope",
+    "category": "hedging",
+    "expected": "Needs hedging",
+    "claim": "The tutoring program improves grades for all students.",
+    "source": "In a randomized controlled trial of 300 ninth-grade students, the tutoring program improved math grades by 6 percentage points compared with regular classes."
+  },
+  {
+    "id": "hedging-predictive-cohort",
+    "category": "hedging",
+    "expected": "Needs hedging",
+    "claim": "The new schedule may reduce tardiness in teenagers.",
+    "source": "In a cohort study of 640 teenagers, teens who started school an hour later were less likely to arrive late to class."
+  },
+  {
+    "id": "hedging-small-preliminary-trial",
+    "category": "hedging",
+    "expected": "Needs hedging",
+    "claim": "The drug improves memory in older adults.",
+    "source": "In a small pilot randomized controlled trial of 30 older adults, the drug improved memory scores. The authors call the result preliminary and say it may not generalize."
+  },
+  {
+    "id": "check-number-missing",
+    "category": "check",
+    "expected": "Needs a check",
+    "claim": "The reminder program reduced missed appointments by 25%.",
+    "source": "In a randomized controlled trial of 480 adults, a text-message reminder program reduced missed appointments by 18% compared with usual care."
+  },
+  {
+    "id": "check-quote-paraphrase",
+    "category": "check",
+    "expected": "Needs a check",
+    "claim": "The trial found that the program \"reduced missed appointments by about 18 percent.\"",
+    "source": "In a randomized controlled trial of 480 adults, a text-message reminder program reduced missed appointments by 18% compared with usual care."
+  },
+  {
+    "id": "overreach-causal-leap-example",
+    "category": "overreach",
+    "expected": "Overreach",
+    "claim": "Energy drinks cause anxiety in teenagers.",
+    "source": "In a cross-sectional survey of 2,140 high school students, researchers found that teenagers who drank at least two energy drinks a day were more likely to report anxiety symptoms than those who drank none. The survey cannot establish cause and effect, and the authors note that sleep habits and caffeine sensitivity were not measured."
+  },
+  {
+    "id": "overreach-certainty-rct",
+    "category": "overreach",
+    "expected": "Overreach",
+    "claim": "This supplement definitely prevents colds in adults.",
+    "source": "In a randomized controlled trial of 400 adults, a daily supplement reduced the number of colds by 20% compared with placebo."
+  },
+  {
+    "id": "overreach-proof-and-cause-survey",
+    "category": "overreach",
+    "expected": "Overreach",
+    "claim": "The survey proves that homework causes stress in teenagers.",
+    "source": "In a cross-sectional survey of 800 high school students, researchers found that students with more homework were more likely to report stress."
+  },
+  {
+    "id": "overreach-animal-to-humans",
+    "category": "overreach",
+    "expected": "Overreach",
+    "claim": "A new drug reverses Alzheimer's in humans.",
+    "source": "In a study of 24 mice, a new drug reversed Alzheimer's-like plaques in the brain. The authors said the results may not generalize to humans."
+  },
+  {
+    "id": "overreach-cells-to-patients",
+    "category": "overreach",
+    "expected": "Overreach",
+    "claim": "The compound kills cancer cells in patients.",
+    "source": "In a cell culture study, the compound killed 70% of cancer cells."
+  },
+  {
+    "id": "overreach-qualitative-causal",
+    "category": "overreach",
+    "expected": "Overreach",
+    "claim": "Remote classes cause poor grades.",
+    "source": "In interviews with 22 high school students, students described struggling with remote classes and said their grades fell."
+  },
+  {
+    "id": "overreach-quote-not-found",
+    "category": "overreach",
+    "expected": "Overreach",
+    "claim": "Researchers wrote that \"participants cancelled at least one visit because of the reminders.\"",
+    "source": "In a randomized controlled trial of 480 adults, a text-message reminder program reduced missed appointments by 18% compared with usual care. Researchers randomly assigned participants to the reminder program or to usual care."
+  },
+  {
+    "id": "overreach-case-report-cure",
+    "category": "overreach",
+    "expected": "Overreach",
+    "claim": "A new surgery cures chronic back pain.",
+    "source": "A case report described one patient whose chronic back pain improved after a new surgery. The authors noted that a single case cannot establish cause and effect."
+  },
+  {
+    "id": "overreach-proof-rct",
+    "category": "overreach",
+    "expected": "Overreach",
+    "claim": "This trial proves that the drug prevents strokes in adults.",
+    "source": "In a randomized controlled trial of 600 adults, the drug reduced strokes by 30% compared with placebo."
+  },
+  {
+    "id": "contradicts-causal",
+    "category": "contradicts",
+    "expected": "Contradicts source",
+    "claim": "The new policy reduced dropout rates.",
+    "source": "In a randomized controlled trial of 1,000 students, the new policy did not reduce dropout rates compared with the old policy."
+  },
+  {
+    "id": "contradicts-hedged",
+    "category": "contradicts",
+    "expected": "Contradicts source",
+    "claim": "The new policy may reduce dropout rates.",
+    "source": "In a randomized controlled trial of 1,000 students, the new policy did not reduce dropout rates compared with the old policy."
+  },
+  {
+    "id": "unclear-no-finding",
+    "category": "unclear",
+    "expected": "Not enough evidence to tell",
+    "claim": "The program reduces dropout rates.",
+    "source": "The new policy was announced in March and will start next fall."
+  },
+  {
+    "id": "unclear-topic-only",
+    "category": "unclear",
+    "expected": "Not enough evidence to tell",
+    "claim": "Bilingual classes improve reading scores.",
+    "source": "Bilingual education is a common topic in education policy debates."
+  }
+]
