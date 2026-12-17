@@ -9,19 +9,27 @@
     "dev": "vite --host 0.0.0.0 --port 3000",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0 --port 4173",
-    "test": "node --test tests/*.test.js",
-    "eval": "node scripts/eval.js",
-    "check": "npm run eval && npm test && npm run build"
+    "test": "node --import tsx --test tests/*.test.ts",
+    "eval": "node --import tsx scripts/eval.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "check": "npm run typecheck && npm run lint && npm run eval && npm test && npm run build"
   },
   "dependencies": {
-    "@fontsource-variable/source-serif-4": "^5.0.0",
-    "@fontsource-variable/space-grotesk": "^5.0.0",
-    "@fontsource/ibm-plex-mono": "^5.0.0",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
     "vite": "^7.0.0"
   }
 }
