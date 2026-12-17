@@ -4,7 +4,7 @@ import { analyzeClaim } from './claim.js';
 import { analyzeSource } from './source.js';
 import { matchQuotes } from './quote.js';
 import { LEVEL_LABELS, SEVERITY_WEIGHT } from './lexicon.js';
-import { mergeSpans } from './text.js';
+import { extractNumbers, mergeSpans } from './text.js';
 
 const SEVERITY_ORDER = { high: 0, medium: 1, low: 2 };
 
@@ -216,12 +216,7 @@ export function auditClaimAndSource(claimText, sourceText) {
   }
 
   // 8. Numbers in the claim that are absent from the passage.
-  const sourceNumberValues = new Set((source.text.match(/\b\d[\d,]*(?:\.\d+)?\s*(?:%|percent\b)?/gi) || []).map((raw) => {
-    const text = raw.trim();
-    const isPercent = /%|percent/i.test(text);
-    const value = text.replace(/,/g, '').replace(/\s*(?:%|percent).*$/i, '').trim();
-    return isPercent ? `${value}%` : value;
-  }));
+  const sourceNumberValues = new Set(extractNumbers(source.text).map((n) => n.value));
   const flaggedNumbers = new Set();
   for (const num of claim.numbers) {
     if (sourceUnclear || hasContradiction) break;
