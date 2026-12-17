@@ -102,6 +102,16 @@ test('all example and eval rewrites are clean and explain every edit', () => {
   }
 });
 
+test('every student is narrowed to the studied group', () => {
+  const { audit, rewrite } = run(
+    'The program works for every student.',
+    'In a randomized controlled trial of 300 high school students, a mentoring program improved attendance.'
+  );
+  assert.equal(audit.verdict, 'Needs hedging');
+  assert.match(rewrite.sentence, /each of the high school students/);
+  assert.ok(rewrite.edits.some((e) => e.from === 'every student'));
+});
+
 test('evidence note contains the verdict, ladder, rewrite, and source', () => {
   const example = getExample('energy-drinks');
   const { audit, rewrite, note } = run(example.claim, example.source);
