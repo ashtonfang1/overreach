@@ -269,7 +269,7 @@ function softenCertainty(working, edits) {
   return working;
 }
 
-function applyAssociationRewrite(working, causalWords, beVerb, edits) {
+function applyAssociationRewrite(working, causalWords, edits) {
   const sorted = [...causalWords].sort((a, b) => b.length - a.length);
   for (const cue of sorted) {
     const info = CAUSAL_ASSOCIATION[cue];
@@ -454,13 +454,11 @@ function narrowPopulation(working, claim, source, edits) {
   if (!source.sampleText || source.species !== 'human') return working;
   const group = source.sampleText.replace(/^\d[\d,.]*\s+/, '').trim();
   if (!group) return working;
-  let changed = false;
   for (const match of claim.categories.humanGeneral) {
     const regex = new RegExp(`(?<![A-Za-z0-9])${escapeRegex(match.phrase).replace(/\s+/g, '\\s+')}(?![A-Za-z0-9])`, 'gi');
     const before = working;
     working = working.replace(regex, group);
     if (before !== working) {
-      changed = true;
       edits.push({
         from: match.surface,
         to: group,
@@ -468,7 +466,6 @@ function narrowPopulation(working, claim, source, edits) {
       });
     }
   }
-  if (changed) working = working.replace(/\bthe\s+(high school students|college students|adults|students)\b/gi, (m) => m);
   return working;
 }
 
@@ -528,6 +525,13 @@ function addScopePrefix(working, claim, source, edits) {
   return prefix + lowerFirst(working);
 }
 
+const CAVEAT_NOTES = {
+  cannot_establish_causation: 'the study cannot establish cause and effect',
+  preliminary: 'the study is preliminary or small',
+  self_report: 'the outcomes are self-reported',
+  generalizability: 'the findings may have limited generalizability'
+};
+
 function caveatFor(source) {
   switch (source.design) {
     case 'cross_sectional':
@@ -568,7 +572,9 @@ export function buildRewrite(audit) {
   if (verdict === 'Supported' || verdict === 'Supported with limits') {
     const limitNote =
       source.caveats.length > 0
-        ? `No change needed. Keep the passage's limits in view: ${source.caveats.map((c) => c.label.toLowerCase()).join('; ')}.`
+        ? `No change needed. Keep the passage's limits in view: ${source.caveats
+            .map((c) => CAVEAT_NOTES[c.key] || c.label.toLowerCase())
+            .join('; ')}.`
         : gap === 0 && verdict === 'Supported with limits'
           ? 'No change needed. The wording fits the passage, but one study is not the whole field.'
           : 'No change needed. The wording matches what the passage supports.';
@@ -603,7 +609,7 @@ export function buildRewrite(audit) {
     working = softenCertainty(working, edits);
     if (claim.hasCausal) {
       const words = [...claim.causal, ...claim.hedgedCausal].map((c) => c.phrase);
-      working = applyAssociationRewrite(working, words, null, edits);
+      working = applyAssociationRewrite(working, words, edits);
     }
     working = sentenceParts(working);
     return {
@@ -646,7 +652,7 @@ export function buildRewrite(audit) {
     if (humanLeap) {
       working = applyModelCausalPast(working, causalWords, edits);
     } else if (!source.canSupportCausal && !(animalModelClaim || (labSource && claim.categories.inVitro.length > 0))) {
-      working = applyAssociationRewrite(working, causalWords, null, edits);
+      working = applyAssociationRewrite(working, causalWords, edits);
     } else if (gap > 0 && claim.hasUnhedgedCausal && !has('CAUSAL_OVERREACH') && !animalModelClaim) {
       working = addHedgeForGap(working, causalWords, edits).working;
     }
@@ -686,6 +692,20 @@ export function buildRewrite(audit) {
             : 'Drops an absolute scope word that one study cannot support.'
         });
       }
+    }
+    // Handle "every <noun>" that the fixed phrase list cannot match cleanly.
+    const everyMatch = working.match(/\bevery\s+([A-Za-z][A-Za-z-]*)\b/i);
+    if (everyMatch) {
+      const group = source.species === 'human' && source.sampleText ? source.sampleText.replace(/^\d[\d,.]*\s+/, '').trim() : '';
+      const replacement = group ? `each of the ${group}` : `each ${everyMatch[1].toLowerCase()}`;
+      working = working.replace(/\bevery\s+([A-Za-z][A-Za-z-]*)\b/gi, replacement);
+      edits.push({
+        from: everyMatch[0],
+        to: replacement,
+        why: source.sampleText
+          ? `Drops the absolute scope word and ties the claim to ${source.sampleText}.`
+          : 'Drops an absolute scope word that one study cannot support.'
+      });
     }
   }
 
